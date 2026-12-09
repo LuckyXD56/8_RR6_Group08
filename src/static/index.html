@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RR6 – Xem hàng &amp; Giao nhận (Nhóm 08)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand">HOME RENT • PHÂN HỆ RR6 (NHÓM 08)</div>
+        <div class="subtitle">Quản lý hợp đồng Xem hàng &amp; Giao nhận (US01 – US02)</div>
+      </div>
+      <div class="tag">MySQL + Python</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- US01: Danh sách hợp đồng theo trạng thái -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>US01: Danh sách hợp đồng thuê</h2>
+          <p>Lọc theo trạng thái <strong>On-going → Delivered → Completed</strong>. Bấm vào từng hợp đồng để xem chi tiết.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Lọc theo trạng thái hợp đồng">
+          <button type="button" class="filter-btn active" data-status="">Tất cả</button>
+          <button type="button" class="filter-btn" data-status="On-going">On-going (Đang diễn ra)</button>
+          <button type="button" class="filter-btn" data-status="Delivered">Delivered (Đã bàn giao)</button>
+          <button type="button" class="filter-btn" data-status="Completed">Completed (Hoàn tất)</button>
+        </div>
+      </div>
+
+      <div id="list-error" class="alert hidden"></div>
+      <div id="list-empty" class="empty hidden">Không có hợp đồng nào ở trạng thái này.</div>
+
+      <div class="table-wrap">
+        <table id="contracts-table" class="data-table hidden">
+          <thead>
+            <tr>
+              <th>Mã hợp đồng</th>
+              <th>Phòng (RR3)</th>
+              <th>Khách thuê (RR2)</th>
+              <th>Thời hạn hợp đồng</th>
+              <th>Trạng thái hiện tại</th>
+              <th>Biên bản bàn giao</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="contracts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- US02: Màn hình chi tiết hợp đồng -->
+    <section id="detail-card" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h2 id="detail-title">US02: Chi tiết hợp đồng</h2>
+          <p>Tổng hợp thông tin khách thuê (RR2), phòng (RR3), thanh toán (RR4) và biên bản bàn giao.</p>
+        </div>
+        <div id="detail-status-badge"></div>
+      </div>
+
+      <div id="detail-error" class="alert hidden"></div>
+      <div id="detail-content" class="detail-grid"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Cấu hình cá nhân (không đưa mật khẩu lên GitHub)
+src/config.py
+.env
+
+# Python build/cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
