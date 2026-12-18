@@ -1,6 +1,6 @@
 -- ============================================================================
 -- MÔ-ĐUN: Xem hàng & Giao nhận (RR6) – Nhóm 08
--- File: 01_schema.sql
+-- File: database/schema.sql
 -- Hệ quản trị CSDL: MySQL 8.0+ / MariaDB (XAMPP)
 -- Ghi chú: Các bảng Users, Rooms, Contracts, Payments thuộc nhóm khác (RR2,
 -- RR3, RR4); tại đây chỉ tạo các cột cần thiết để mô phỏng và chạy thử.
@@ -25,7 +25,7 @@ DROP TABLE IF EXISTS Users;
 -- 0. BẢNG MÔ PHỎNG CỦA NHÓM KHÁC (RR2, RR3, RR4)
 -- ----------------------------------------------------------------------------
 
--- Bảng Users (RR2): bổ sung cột Role mô phỏng (Admin/Staff/Renter) để phân quyền
+-- Bảng Users (RR2): bổ sung cột Role (Admin/Staff/Renter) để mô phỏng phân quyền
 CREATE TABLE Users (
     UserID   INT PRIMARY KEY,
     FullName VARCHAR(100) NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE Users (
     Role     ENUM('Admin', 'Staff', 'Renter') NOT NULL -- Dữ liệu mô phỏng vai trò
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Bảng Rooms (RR3): thông tin phòng tối giản phục vụ màn hình chi tiết US02
+-- Bảng Rooms (RR3): thông tin phòng tối giản phục vụ chi tiết hợp đồng (US02)
 CREATE TABLE Rooms (
     RoomID      INT PRIMARY KEY,
     RoomName    VARCHAR(50) NOT NULL,
@@ -77,7 +77,7 @@ CREATE TABLE Contract_Status (
     FOREIGN KEY (ContractID) REFERENCES Contracts(ContractID)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Biên bản bàn giao phòng (US05, US07; BR02: mỗi hợp đồng tối đa 1 biên bản -> UNIQUE)
+-- Biên bản bàn giao phòng (US05, US07; BR02: quan hệ 1–1 qua ContractID UNIQUE)
 CREATE TABLE Handovers (
     HandoverID     INT AUTO_INCREMENT PRIMARY KEY,
     ContractID     INT NOT NULL UNIQUE,

@@ -1,12 +1,12 @@
 -- ============================================================================
 -- MÔ-ĐUN: Xem hàng & Giao nhận (RR6) – Nhóm 08
--- File: 02_seed_data.sql
--- Dữ liệu mẫu phục vụ phát triển và kiểm thử đầy đủ 6 tình huống hợp đồng
+-- File: database/seed.sql
+-- Dữ liệu mẫu (1 Admin, 1 Staff, 3 Renter, 3 phòng, 6 hợp đồng phủ đủ tình huống)
 -- ============================================================================
 
 USE rr6_group08;
 
--- Xóa dữ liệu cũ theo đúng thứ tự khóa ngoại (nếu chạy lại seed)
+-- Xóa dữ liệu cũ theo đúng thứ tự khóa ngoại khi nạp lại
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE Handover_Items;
 TRUNCATE TABLE Handovers;
@@ -17,13 +17,13 @@ TRUNCATE TABLE Rooms;
 TRUNCATE TABLE Users;
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 1. Người dùng mô phỏng (ít nhất 1 Admin, 1 Staff, 3 Renter)
+-- 1. Người dùng mô phỏng (1 Admin, 1 Staff, 3 Renter)
 INSERT INTO Users (UserID, FullName, Phone, Email, Role) VALUES
-    (1,   'Nguyễn Hoàng Minh', '0901000001', 'admin@homerent.local',   'Admin'),
-    (99,  'Phạm Minh Đức',     '0901000099', 'staff@homerent.local',   'Staff'),
-    (101, 'Nguyễn Văn An',     '0905101101', 'an.nv@homerent.local',   'Renter'),
-    (102, 'Trần Thị Bình',     '0905102102', 'binh.tt@homerent.local', 'Renter'),
-    (103, 'Lê Văn Cường',      '0905103103', 'cuong.lv@homerent.local','Renter');
+    (1,   'Nguyễn Hoàng Minh', '0901000001', 'admin@homerent.local',    'Admin'),
+    (99,  'Phạm Minh Đức',     '0901000099', 'staff@homerent.local',    'Staff'),
+    (101, 'Nguyễn Văn An',     '0905101101', 'an.nv@homerent.local',    'Renter'),
+    (102, 'Trần Thị Bình',     '0905102102', 'binh.tt@homerent.local',  'Renter'),
+    (103, 'Lê Văn Cường',      '0905103103', 'cuong.lv@homerent.local', 'Renter');
 
 -- 2. Phòng mô phỏng (3 phòng)
 INSERT INTO Rooms (RoomID, RoomName, Address, MonthlyRent, Description) VALUES
@@ -31,7 +31,7 @@ INSERT INTO Rooms (RoomID, RoomName, Address, MonthlyRent, Description) VALUES
     (202, 'P202', '459 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng', 3200000, 'Phòng có cửa sổ lớn, thoáng mát'),
     (203, 'P203', '120 Ngô Sĩ Liên, Liên Chiểu, Đà Nẵng',   3600000, 'Phòng rộng có ban công riêng');
 
--- 3. Hợp đồng (6 hợp đồng phủ đủ mọi tình huống kiểm thử US01–US07)
+-- 3. Hợp đồng (6 hợp đồng phủ đủ 6 tình huống theo đặc tả)
 INSERT INTO Contracts (ContractID, RoomID, RenterID, StartDate, EndDate) VALUES
     (501, 201, 101, '2026-12-01', '2027-12-01'), -- On-going, chưa có biên bản
     (502, 202, 102, '2026-12-02', '2027-12-02'), -- On-going, chưa có biên bản
@@ -61,10 +61,10 @@ INSERT INTO Payments (ContractID, Amount, PaymentDate, PaymentStatus, PaymentNot
     (506, 2800000, '2026-09-01', 'Paid',    'Thanh toán trọn gói kỳ 1');
 
 -- 6. Biên bản bàn giao mẫu
---    503: On-going, đã lập biên bản nhưng khách CHƯA ký (IsRenterSigned = FALSE)
---    504: On-going, đã lập biên bản và khách ĐÃ ký (IsRenterSigned = TRUE)
---    505: Delivered, đã lập biên bản và khách ĐÃ ký
---    506: Completed, đã lập biên bản và khách ĐÃ ký
+--    503: On-going, chưa ký (IsRenterSigned = FALSE)
+--    504: On-going, đã ký   (IsRenterSigned = TRUE)
+--    505: Delivered, đã ký  (IsRenterSigned = TRUE)
+--    506: Completed, đã ký  (IsRenterSigned = TRUE)
 INSERT INTO Handovers (HandoverID, ContractID, StaffID, HandoverDate, WaterMeter, ElectricMeter, IsRenterSigned, HandoverNotes) VALUES
     (1, 503, 99, '2026-12-04 09:00:00', 80.5,  1450.0, FALSE, 'Đã giao 1 chìa khóa phòng P203, chờ khách ký xác nhận'),
     (2, 504, 99, '2026-11-16 14:30:00', 95.0,  1820.0, TRUE,  'Khách đã kiểm tra và ký xác nhận nhận phòng P202'),

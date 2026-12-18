@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết hợp đồng | RR6 Nhóm 08</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">HOME RENT • PHÂN HỆ RR6</div>
+      <nav class="nav-links">
+        <a href="/index.html">Trang chủ</a>
+        <a href="/pages/contracts_list.html">Danh sách hợp đồng (US01)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Thanh chọn tài khoản nhanh khi thử nghiệm trực tiếp trang chi tiết -->
+    <section class="card">
+      <div id="user-switcher" class="user-switcher"></div>
+      <p id="current-user-status" class="muted"></p>
+    </section>
+
+    <!-- Các vùng gắn kết (Mục V.2): mỗi thành viên chỉ làm việc trên file JS và vùng của mình -->
+    <section class="card">
+      <h2>Chi tiết hợp đồng</h2>
+
+      <!-- US02: Thùy Trang -->
+      <div id="detail-info" class="zone-box"></div>
+
+      <!-- US03 & US04: Chuyển trạng thái hợp đồng -->
+      <div id="deliver-area" class="zone-box"></div>
+      <div id="complete-area" class="zone-box"></div>
+
+      <!-- US05, US06, US07: Biên bản bàn giao & thiết bị -->
+      <div id="handover-form-area" class="zone-box"></div>
+      <div id="items-area" class="zone-box"></div>
+      <div id="sign-area" class="zone-box"></div>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/contract_detail.js"></script>
+  <script src="/js/deliver.js"></script>
+  <script src="/js/complete.js"></script>
+  <script src="/js/handover_form.js"></script>
+  <script src="/js/handover_items.js"></script>
+  <script src="/js/handover_sign.js"></script>
+</body>
+</html>

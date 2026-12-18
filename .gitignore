@@ -1,5 +1,5 @@
-# Cấu hình cá nhân (không đưa mật khẩu lên GitHub)
-src/config.py
+# Cấu hình cá nhân (không đưa mật khẩu thật lên GitHub)
+backend/config.py
 .env
 
 # Python build/cache

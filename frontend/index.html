@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RR6 – Xem hàng &amp; Giao nhận (Nhóm 08)</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand">HOME RENT • PHÂN HỆ RR6 (NHÓM 08)</div>
+        <div class="subtitle">Xem hàng &amp; Giao nhận (On-going → Delivered → Completed)</div>
+      </div>
+      <nav class="nav-links">
+        <a href="/index.html">Trang chủ</a>
+        <a href="/pages/contracts_list.html">Danh sách hợp đồng (US01)</a>
+        <a href="/pages/contract_detail.html?id=505">Chi tiết mẫu #505</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Khung giao diện chung (Stub – Phụ trách hoàn thiện: Syvone)</h2>
+      <p>Chọn nhanh tài khoản mô phỏng để lưu vào <code>localStorage</code> và gửi kèm header <code>X-User-Id</code> khi gọi API.</p>
+      <div id="user-switcher" class="user-switcher"></div>
+      <p id="current-user-status" class="muted"></p>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.RR6Common && typeof window.RR6Common.renderUserSwitcher === "function") {
+        window.RR6Common.renderUserSwitcher("user-switcher", "current-user-status");
+      }
+    });
+  </script>
+</body>
+</html>
