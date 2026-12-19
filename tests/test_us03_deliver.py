@@ -1,5 +1,5 @@
 """Unit Test cho US03 – Chuyển trạng thái hợp đồng sang Delivered."""
-
+**Người tổng hợp:** Bounsavath Ameena
 from base import RR6BaseTestCase
 import db
 
