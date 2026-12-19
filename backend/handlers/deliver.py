@@ -3,6 +3,7 @@
 US03 – Chuyển trạng thái hợp đồng từ On-going sang Delivered.
 Business Rules: BR01, BR03, BR04, BR06.
 """
+**Người tổng hợp:** Bounsavath Ameena
 
 from db import get_connection
 from auth import require_roles
