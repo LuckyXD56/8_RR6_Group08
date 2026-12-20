@@ -45,24 +45,23 @@ def get_contract_detail(contract_id: int, conn=None):
     }, None
 
 
-def handle_get_contract_detail(handler, conn, contract_id: int):
-    user = auth.get_current_user(handler.headers, conn=conn)
+def handle_get_contract_detail(params, query, body, user, headers):
+    auth.require_roles(user, ("Admin", "Staff"))
+
+    raw_id = params.get("contract_id")
     try:
-        auth.require_roles(user, ("Admin", "Staff"))
-    except auth.AuthError as err:
-        return handler.send_json(False, error=str(err), status=401)
-    except auth.ForbiddenError as err:
-        return handler.send_json(False, error=str(err), status=403)
+        contract_id = int(raw_id)
+    except (TypeError, ValueError) as err:
+        raise ValueError("Mã hợp đồng không hợp lệ.") from err
 
-    data, err = get_contract_detail(contract_id, conn=conn)
+    data, err = get_contract_detail(contract_id)
     if err:
-        return handler.send_json(False, error=err[1], status=err[0])
+        status_code, message = err
+        if status_code == 404:
+            raise LookupError(message)
+        raise ValueError(message)
 
-    return handler.send_json(True, data=data, status=200)
-
-
-def handle_get_contract_detail_from_match(handler, conn, match):
-    return handle_get_contract_detail(handler, conn, int(match.group("contract_id")))
+    return data
 
 
 ROUTES = [

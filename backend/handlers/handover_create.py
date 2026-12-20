@@ -9,6 +9,7 @@ if BACKEND_DIR not in sys.path:
 
 import auth  # noqa: E402
 import db    # noqa: E402
+from server import ConflictError  # noqa: E402
 
 
 def create_handover(contract_id: int, staff_id: int, payload: dict, conn=None):
@@ -66,34 +67,28 @@ def create_handover(contract_id: int, staff_id: int, payload: dict, conn=None):
     return db.get_handover(handover_id, conn=conn), None
 
 
-def handle_create_handover(handler, conn, contract_id: int):
-    user = auth.get_current_user(handler.headers, conn=conn)
+def handle_create_handover(params, query, body, user, headers):
+    auth.require_roles(user, ("Admin", "Staff"))
+
+    raw_id = params.get("contract_id")
     try:
-        auth.require_roles(user, ("Admin", "Staff"))
-    except auth.AuthError as err:
-        return handler.send_json(False, error=str(err), status=401)
-    except auth.ForbiddenError as err:
-        return handler.send_json(False, error=str(err), status=403)
+        contract_id = int(raw_id)
+    except (TypeError, ValueError) as err:
+        raise ValueError("Mã hợp đồng không hợp lệ.") from err
 
-    try:
-        length = int(handler.headers.get("Content-Length", 0))
-        raw = handler.rfile.read(length).decode("utf-8") if length > 0 else "{}"
-        payload = json.loads(raw)
-    except (ValueError, json.JSONDecodeError):
-        return handler.send_json(False, error="Dữ liệu JSON không hợp lệ.", status=400)
+    if not isinstance(body, dict):
+        raise ValueError("Payload phải là đối tượng JSON.")
 
-    if not isinstance(payload, dict):
-        return handler.send_json(False, error="Payload phải là đối tượng JSON.", status=400)
-
-    data, err = create_handover(contract_id, user["UserID"], payload, conn=conn)
+    data, err = create_handover(contract_id, user["UserID"], body)
     if err:
-        return handler.send_json(False, error=err[1], status=err[0])
+        status_code, message = err
+        if status_code == 404:
+            raise LookupError(message)
+        if status_code == 409:
+            raise ConflictError(message)
+        raise ValueError(message)
 
-    return handler.send_json(True, data=data, status=200)
-
-
-def handle_create_handover_from_match(handler, conn, match):
-    return handle_create_handover(handler, conn, int(match.group("contract_id")))
+    return data
 
 
 ROUTES = [
