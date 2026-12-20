@@ -1,5 +1,4 @@
-"""Unit Test cho US03 – Chuyển trạng thái hợp đồng sang Delivered."""
-**Người tổng hợp:** Bounsavath Ameena
+﻿"""Unit Test cho US03 – Chuyển trạng thái hợp đồng sang Delivered."""
 from base import RR6BaseTestCase
 import db
 
