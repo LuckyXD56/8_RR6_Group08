@@ -1,4 +1,3 @@
-// Stub US06: Quản lý thiết bị bàn giao (#items-area) – Phụ trách: Lê Thị Mỹ Châu
 /**
  * US06: Quản lý nội thất / trang thiết bị trong biên bản bàn giao (BR05, BR06)
  * Gắn vào vùng #items-area trên trang contract_detail.html
@@ -19,10 +18,10 @@
         <h3>US06: Thiết bị trong biên bản bàn giao</h3>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
           <label for="us06-hid-input"><strong>Nhập HandoverID:</strong></label>
-          <input id="us06-hid-input" type="number" min="1" placeholder="Ví dụ: 1" style="padding:6px; width:120px;" />
+          <input id="us06-hid-input" type="number" min="1" placeholder="Ví dụ: 5" style="padding:6px; width:120px;" />
           <button type="button" id="us06-load-btn" class="btn btn-primary">Tải danh sách</button>
         </div>
-        <p id="us06-msg" class="muted">Mẹo: thêm <code>?hid=1</code> trên URL hoặc nhập HandoverID để quản lý thiết bị.</p>
+        <p id="us06-msg" class="muted">Mẹo: thêm <code>?hid=5</code> trên URL hoặc nhập HandoverID để quản lý thiết bị.</p>
       `;
       area.querySelector("#us06-load-btn").addEventListener("click", () => {
         const val = area.querySelector("#us06-hid-input").value.trim();
@@ -152,7 +151,25 @@
     }
   }
 
+  // Khi bấm từ Danh sách hợp đồng vào, tự động lấy đúng HandoverID của hợp đồng đó
+  document.addEventListener("rr6:contractLoaded", (e) => {
+    const handover = e.detail && e.detail.handover;
+    if (handover && handover.HandoverID) {
+      loadAndRenderItems(handover.HandoverID);
+    } else {
+      const area = document.getElementById("items-area");
+      if (area) {
+        area.innerHTML = `
+          <h3>US06: Thiết bị trong biên bản bàn giao</h3>
+          <p class="muted">Hợp đồng này chưa có biên bản bàn giao. Hãy lập biên bản ở mục trên trước.</p>
+        `;
+      }
+    }
+  });
+
+  // Nếu URL có sẵn ?hid=... hoặc ?handover_id=... thì tải ngay
   document.addEventListener("DOMContentLoaded", () => {
-    loadAndRenderItems(getHandoverIdFromContext());
+    const hid = getHandoverIdFromContext();
+    if (hid) loadAndRenderItems(hid);
   });
 })();
