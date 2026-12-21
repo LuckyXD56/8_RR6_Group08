@@ -5,29 +5,153 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RR6 – Xem hàng &amp; Giao nhận (Nhóm 08)</title>
   <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .hero-card {
+      background: linear-gradient(135deg, #1b4965 0%, #2c6e91 100%);
+      color: #ffffff;
+      padding: 30px 32px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(27, 73, 101, 0.16);
+    }
+    .hero-card h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .hero-card p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 720px;
+    }
+    .status-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 14px;
+      background: #eef5f9;
+      border-left: 4px solid #1b4965;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #1b4965;
+      font-weight: 600;
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .role-card {
+      background: #fafcfd;
+      border: 1px solid #dce6ec;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .role-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+    .role-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .badge-admin { background: #e3f2fd; color: #1565c0; }
+    .badge-renter { background: #e8f5e9; color: #2e7d32; }
+    .btn-green {
+      background: #2e7d32 !important;
+      border-color: #2e7d32 !important;
+      color: #ffffff !important;
+    }
+    .btn-green:hover {
+      background: #1f5c23 !important;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      font-size: 12px;
+      color: #7a8b94;
+      border-top: 1px solid #e3eaee;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <div class="brand">HOME RENT • PHÂN HỆ RR6 (NHÓM 08)</div>
-        <div class="subtitle">Xem hàng &amp; Giao nhận (On-going → Delivered → Completed)</div>
+        <div class="brand">HOME RENT • PHÂN HỆ RR6</div>
+        <div class="subtitle">Hệ thống Xem hàng &amp; Giao nhận hợp đồng</div>
       </div>
       <nav class="nav-links">
         <a href="/index.html">Trang chủ</a>
-        <a href="/pages/contracts_list.html">Danh sách hợp đồng (US01)</a>
-        <a href="/pages/contract_detail.html?id=505">Chi tiết mẫu #505</a>
+        <a href="/pages/contracts_list.html">Danh sách hợp đồng</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h2>Khung giao diện chung (Stub – Phụ trách hoàn thiện: Syvone)</h2>
-      <p>Chọn nhanh tài khoản mô phỏng để lưu vào <code>localStorage</code> và gửi kèm header <code>X-User-Id</code> khi gọi API.</p>
-      <div id="user-switcher" class="user-switcher"></div>
-      <p id="current-user-status" class="muted"></p>
+    <section class="hero-card">
+      <h1>Quản lý Xem hàng &amp; Giao nhận Phòng</h1>
+      <p>
+        Theo dõi vòng đời hợp đồng thuê nhà từ <strong>On-going → Delivered → Completed</strong>,
+        lập biên bản bàn giao thiết bị và xác nhận ký nhận điện tử giữa nhân viên với khách thuê.
+      </p>
     </section>
+
+    <section class="card">
+      <h2>1. Chọn tài khoản truy cập</h2>
+      <p class="muted">
+        Chọn một trong 5 tài khoản mẫu để mô phỏng đúng vai trò và quyền hạn trong hệ thống:
+      </p>
+      <div id="user-switcher" class="user-switcher"></div>
+      <div id="current-user-status" class="status-pill"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Truy cập nhanh theo vai trò</h2>
+      <p class="muted">
+        Chọn khu vực làm việc phù hợp với tài khoản bạn vừa chọn ở trên:
+      </p>
+      <div class="role-grid">
+        <div class="role-card">
+          <div>
+            <span class="role-badge badge-admin">Dành cho Admin / Staff</span>
+            <h3>Quản lý Hợp đồng &amp; Bàn giao</h3>
+            <p class="muted">
+              Xem danh sách, lọc theo trạng thái, lập biên bản bàn giao, quản lý thiết bị,
+              chuyển <strong>Delivered</strong> và hoàn tất hợp đồng.
+            </p>
+          </div>
+          <a href="/pages/contracts_list.html" class="btn btn-primary">Mở danh sách hợp đồng</a>
+        </div>
+
+        <div class="role-card">
+          <div>
+            <span class="role-badge badge-renter">Dành cho Renter</span>
+            <h3>Xem &amp; Ký Biên bản Bàn giao</h3>
+            <p class="muted">
+              Khách thuê xem lại chỉ số điện, nước, danh sách thiết bị bàn giao trong hợp đồng của mình
+              và bấm ký xác nhận điện tử.
+            </p>
+          </div>
+          <a href="/pages/contract_detail.html?id=503" class="btn btn-green">Xem biên bản #503 (Lê Văn Cường)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Home Rent – Phân hệ Xem hàng &amp; Giao nhận (RR6) • Nhóm 08
+    </footer>
   </main>
 
   <script src="/js/common.js"></script>
