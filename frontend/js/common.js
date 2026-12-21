@@ -40,21 +40,33 @@
     return payload.data !== undefined ? payload.data : payload;
   }
 
-  async function renderUserSwitcher(containerId, statusId) {
+  async function renderUserSwitcher(containerId, statusId, options = {}) {
     const container = document.getElementById(containerId);
     const statusEl = document.getElementById(statusId);
     if (!container) return;
 
     try {
-      const users = await apiFetch("/api/users");
-      if (!getCurrentUser() && users.length > 0) {
-        const defaultStaff = users.find((u) => u.Role === "Staff") || users[0];
-        setCurrentUser(defaultStaff);
+      let users = await apiFetch("/api/users");
+
+      // Nếu truyền filterRole (ví dụ "Renter") thì chỉ giữ lại đúng vai trò đó
+      if (options.filterRole) {
+        users = users.filter(
+          (u) => String(u.Role).toLowerCase() === String(options.filterRole).toLowerCase()
+        );
       }
+
+      if (!getCurrentUser() && users.length > 0) {
+        const defaultUser = options.filterRole
+          ? users[0]
+          : users.find((u) => u.Role === "Staff") || users[0];
+        setCurrentUser(defaultUser);
+      }
+
       const current = getCurrentUser();
       if (statusEl && current) {
         statusEl.textContent = `Đang đăng nhập: ${current.FullName} (UserID=${current.UserID}, Role=${current.Role})`;
       }
+
       container.innerHTML = users
         .map(
           (u) =>
@@ -66,11 +78,16 @@
         btn.addEventListener("click", () => {
           const picked = users.find((u) => String(u.UserID) === btn.dataset.uid);
           setCurrentUser(picked);
-          // Tự động làm mới dữ liệu nếu đang ở trang danh sách hoặc chi tiết
+
+          if (typeof options.onUserPicked === "function") {
+            options.onUserPicked(picked);
+            return;
+          }
+
           if (window.location.pathname.includes("/pages/")) {
             window.location.reload();
           } else {
-            renderUserSwitcher(containerId, statusId);
+            renderUserSwitcher(containerId, statusId, options);
           }
         });
       });

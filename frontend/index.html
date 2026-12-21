@@ -258,11 +258,13 @@
             <span class="role-badge badge-renter">Dành cho Renter</span>
             <h3>Xem &amp; Ký Biên bản Bàn giao</h3>
             <p class="muted">
-              Khách thuê mở danh sách hợp đồng của mình để xem lại chỉ số điện, nước, thiết bị bàn giao
-              và thực hiện ký xác nhận điện tử.
+              Khách thuê mở trực tiếp biên bản bàn giao thuộc hợp đồng của mình để xem chỉ số điện, nước,
+              danh sách thiết bị và thực hiện ký xác nhận điện tử.
             </p>
           </div>
-          <a href="/pages/contracts_list.html" class="btn btn-green role-btn">Xem biên bản bàn giao</a>
+          <a id="btn-renter-go" href="/pages/contract_detail.html?id=503&hid=1&handover_id=1" class="btn btn-green role-btn">
+            Xem biên bản bàn giao
+          </a>
         </div>
       </div>
     </section>
@@ -274,9 +276,41 @@
 
   <script src="/js/common.js"></script>
   <script>
+    // Ánh xạ đúng mã hợp đồng & biên bản theo UserID trong seed.sql
+    // (Nếu mã hợp đồng thực tế trong DB khác 501/502/503, bạn sửa lại số ở đây)
+    const RENTER_HANDOVER_MAP = {
+      "101": { contractId: 501, handoverId: 1, name: "Nguyễn Văn An" },
+      "102": { contractId: 502, handoverId: 2, name: "Trần Thị Bình" },
+      "103": { contractId: 503, handoverId: 1, name: "Lê Văn Cường" }
+    };
+
+    function updateRenterShortcut() {
+      const btn = document.getElementById("btn-renter-go");
+      if (!btn) return;
+
+      const userId = localStorage.getItem("rr6_user_id") || "";
+      const info = RENTER_HANDOVER_MAP[userId];
+
+      if (info) {
+        btn.href = `/pages/contract_detail.html?id=${info.contractId}&hid=${info.handoverId}&handover_id=${info.handoverId}`;
+        btn.textContent = `Xem biên bản #${info.contractId} (${info.name})`;
+      } else {
+        btn.href = "/pages/contract_detail.html?id=503&hid=1&handover_id=1";
+        btn.textContent = "Xem biên bản bàn giao (Chọn Renter trước)";
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       if (window.RR6Common && typeof window.RR6Common.renderUserSwitcher === "function") {
         window.RR6Common.renderUserSwitcher("user-switcher", "current-user-status");
+      }
+      updateRenterShortcut();
+
+      const switcher = document.getElementById("user-switcher");
+      if (switcher) {
+        switcher.addEventListener("click", () => {
+          setTimeout(updateRenterShortcut, 50);
+        });
       }
     });
   </script>
