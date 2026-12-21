@@ -63,7 +63,7 @@ Dự án cuối kỳ môn **Công nghệ phần mềm** – Hệ thống quản 
 
 ### Bước 1: Tải mã nguồn & cài thư viện
 ```bash
-git clone [https://github.com/LuckyXD56/8_RR6_Group08.git](https://github.com/LuckyXD56/8_RR6_Group08.git)
+git clone https://github.com/LuckyXD56/8_RR6_Group08.git
 cd 8_RR6_Group08
 pip install -r backend/requirements.txt
 ```
