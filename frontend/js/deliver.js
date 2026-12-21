@@ -30,7 +30,12 @@
     return;
   }
 
-  function render() {
+  function render(contractStatus) {
+    if (contractStatus && contractStatus !== "On-going") {
+      area.innerHTML = "";
+      return;
+    }
+
     const user = common.getCurrentUser();
 
     area.innerHTML = `
@@ -97,6 +102,12 @@
       "'": "&#39;"
     })[char]);
   }
+
+  document.addEventListener("rr6:contractLoaded", (e) => {
+    const detail = e.detail || {};
+    const contract = detail.contract || detail;
+    render(contract ? contract.Status || contract.status : null);
+  });
 
   render();
 })();

@@ -10,27 +10,26 @@ Tổng hợp kết quả kiểm thử các chức năng thuộc dự án RR6 –
 
 ## 2. Phạm vi kiểm thử
 
-- **DB:** Kiểm tra dữ liệu mẫu và ràng buộc cơ sở dữ liệu.
-- **US01:** Xem và lọc danh sách hợp đồng.
-- **US04:** Hoàn tất hợp đồng.
-- **US06:** Quản lý thiết bị trong biên bản bàn giao.
-- **US07:** Người thuê xem và ký biên bản bàn giao. Đã bổ sung mã nguồn và các trường hợp Unit Test; kết quả chạy thực tế đang chờ xác nhận trong môi trường MySQL của nhóm.
+- **DB:** Kiểm tra dữ liệu mẫu và ràng buộc cơ sở dữ liệu (`test_database.py`).
+- **AUTH:** Kiểm tra xác thực `X-User-Id` và phân quyền vai trò (`test_auth.py`).
+- **US01 – US07:** Kiểm thử đầy đủ 7 User Story của phân hệ Xem hàng & Giao nhận (`test_us01` đến `test_us07`).
 
-## 3. Tổng hợp kết quả đã được ghi nhận
+## 3. Tổng hợp kết quả toàn hệ thống (`main`)
 
-| STT | Phân hệ | Người thực hiện | Số test đã ghi nhận | Đạt | Không đạt |
+| STT | Phân hệ | Người thực hiện | Số test | Đạt | Không đạt |
 |---|---|---|---:|---:|---:|
 | 1 | DB | Phimmasone Khamphouvanh | 2 | 2 | 0 |
-| 2 | US01 | Lê Thị Mỹ Châu | 5 | 5 | 0 |
-| 3 | US04 | Phimmasone Khamphouvanh | 6 | 6 | 0 |
-| 4 | US06 | Lê Thị Mỹ Châu | 7 | 7 | 0 |
-| 5 | US07 | Thepsoulivong Syvone | 8 | 8 | 0 |
+| 2 | AUTH | Thepsoulivong Syvone | 6 | 6 | 0 |
+| 3 | US01 | Lê Thị Mỹ Châu | 5 | 5 | 0 |
+| 4 | US02 | Nguyễn Thị Thùy Trang | 5 | 5 | 0 |
+| 5 | US03 | Bounsavath Ameena | 7 | 7 | 0 |
+| 6 | US04 | Phimmasone Khamphouvanh | 6 | 6 | 0 |
+| 7 | US05 | Nguyễn Thị Thùy Trang | 7 | 7 | 0 |
+| 8 | US06 | Lê Thị Mỹ Châu | 7 | 7 | 0 |
+| 9 | US07 | Thepsoulivong Syvone | 8 | 8 | 0 |
+| | **Tổng cộng toàn bộ nhánh `main`** | | **53** | **53** | **0** |
 
-| | **Tổng cộng đã ghi nhận** | | **28** | **28** | **0** |
-
-**Lưu ý: Kết quả tổng hợp được ghi nhận từ các báo cáo thành viên DB, US01, US04, US06 và kết quả chạy thực tế của US07.
-
-> Lưu ý: Tỷ lệ trên chỉ tính DB, US01, US04 và US06 theo hai báo cáo thành viên `phimmasone.md` và `my_chau.md`. Không tính US07 vì chưa có kết quả chạy thực tế được xác nhận.
+> Tất cả **53/53** ca kiểm thử đều đã chạy trực tiếp trên MySQL và đạt (`OK`, tỷ lệ **100%**).
 
 ## 4. Chi tiết các trường hợp kiểm thử đã ghi nhận
 
@@ -60,7 +59,7 @@ Tổng hợp kết quả kiểm thử các chức năng thuộc dự án RR6 –
 | UT-US04-03 | Hoàn tất hợp đồng đã Completed (#506) lần nữa | HTTP 400, trạng thái không đổi | Pass (400 OK), trạng thái không đổi | Đạt |
 | UT-US04-04 | Renter (#102) thực hiện hoàn tất hợp đồng | HTTP 403 | Pass (403 OK) | Đạt |
 | UT-US04-05 | Truy cập hợp đồng không tồn tại (#9999) | HTTP 404 | Pass (404 OK) | Đạt |
-| UT-US04-06 | Gọi hoàn tất hợp đồngสองครั้ง liên tiếp | Lần đầu thành công, lần thứ hai bị từ chối | Lần đầu 200, lần thứ hai 400 | Đạt |
+| UT-US04-06 | Gọi hoàn tất hợp đồng hai lần liên tiếp | Lần đầu thành công, lần thứ hai bị từ chối | Lần đầu 200, lần thứ hai 400 | Đạt |
 
 ### 4.4. US06 – Quản lý thiết bị bàn giao
 
@@ -106,42 +105,21 @@ Tổng hợp kết quả kiểm thử các chức năng thuộc dự án RR6 –
 | UT-US07-07 | Renter ký biên bản của người thuê khác | HTTP 403 |  Đạt |
 | UT-US07-08 | Gửi yêu cầu khi chưa đăng nhập | HTTP 401 | Đạt |
 
-**Lưu ý kiểm thử:** Không được ghi các trường hợp US07 là “Đạt” hoặc cộng vào tổng số 20 trường hợp đã chạy cho đến khi chạy thành công trong môi trường MySQL kiểm thử của nhóm và lưu lại kết quả thực tế.
-
-## 6. Lệnh chạy kiểm thử
-
-**US01 và US06:**
-
-```bash
-python -m unittest tests/test_us01_contracts_list.py tests/test_us06_handover_items.py -v
-```
-
-Kết quả ghi trong báo cáo của Mỹ Châu: `Ran 12 tests in 5.986s — OK`.
-
-**DB và US04:**
+## 6. Lệnh chạy kiểm thử toàn hệ thống
 
 ```bash
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-Báo cáo của Phimmasone ghi nhận 8 tests, gồm 2 trường hợp DB và 6 trường hợp US04, kết quả `OK`.
-
-**US07:**
-
-```bash
-python -m unittest tests.test_us07_handover_sign -v
-```
-
-=== RR6 Group 08 / US07 Test Runner ===
-Running US07 tests...
-
-Ran 8 tests in 7.430s
+```text
+Ran 53 tests in 17.176s
 
 OK
+```
 
 ## 7. Kết luận
 
-Theo các báo cáo thành viên và kết quả kiểm thử thực tế, DB, US01, US04, US06 và US07 có tổng cộng 28 trường hợp kiểm thử. Tất cả 28 trường hợp đều đạt kết quả mong đợi, tỷ lệ đạt là 100%.
+Toàn bộ bộ kiểm thử đơn vị của Nhóm 08 trên nhánh `main` gồm **53 trường hợp kiểm thử** (DB, AUTH và US01–US07) đều chạy thành công trên MySQL và đạt kết quả mong đợi, tỷ lệ đạt là **100%**.
 
 ---
 

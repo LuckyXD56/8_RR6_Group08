@@ -61,6 +61,15 @@
     area.appendChild(wrap);
   }
 
+  document.addEventListener("rr6:contractLoaded", (e) => {
+    const detail = e.detail || {};
+    const contract = detail.contract || detail;
+    const user = window.RR6Common ? window.RR6Common.getCurrentUser() : null;
+    renderCompleteArea(contract, user, () => {
+      setTimeout(() => window.location.reload(), 600);
+    });
+  });
+
   window.RR6Complete = {
     renderCompleteArea,
   };
