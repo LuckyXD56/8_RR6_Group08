@@ -1,5 +1,5 @@
 /**
- * Tiện ích frontend dùng chung (Stub – Phụ trách chính: Syvone).
+ * Tiện ích frontend dùng chung (Home Rent - Phân hệ RR6 - Nhóm 08).
  * Cung cấp `apiFetch` gửi kèm header `X-User-Id` và quản lý người dùng mô phỏng.
  */
 (function () {
@@ -66,7 +66,12 @@
         btn.addEventListener("click", () => {
           const picked = users.find((u) => String(u.UserID) === btn.dataset.uid);
           setCurrentUser(picked);
-          renderUserSwitcher(containerId, statusId);
+          // Tự động làm mới dữ liệu nếu đang ở trang danh sách hoặc chi tiết
+          if (window.location.pathname.includes("/pages/")) {
+            window.location.reload();
+          } else {
+            renderUserSwitcher(containerId, statusId);
+          }
         });
       });
     } catch (err) {

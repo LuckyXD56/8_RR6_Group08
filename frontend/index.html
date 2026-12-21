@@ -7,66 +7,168 @@
   <link rel="stylesheet" href="/css/style.css" />
   <style>
     .hero-card {
-      background: linear-gradient(135deg, #1b4965 0%, #2c6e91 100%);
+      background: linear-gradient(135deg, #163b52 0%, #245f82 55%, #2f7aa3 100%);
       color: #ffffff;
-      padding: 30px 32px;
-      border-radius: 12px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 16px rgba(27, 73, 101, 0.16);
+      padding: 36px 36px 32px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(27, 73, 101, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
     .hero-card h1 {
-      margin: 0 0 8px 0;
-      font-size: 24px;
+      margin: 0 0 10px 0;
+      font-size: 27px;
       font-weight: 700;
+      letter-spacing: -0.2px;
     }
     .hero-card p {
       margin: 0;
-      font-size: 14px;
+      font-size: 14.5px;
       opacity: 0.92;
-      max-width: 720px;
+      max-width: 680px;
+      line-height: 1.6;
     }
-    .status-pill {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 8px 14px;
+    .workflow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .wf-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .wf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #90e0ef;
+    }
+    .wf-arrow {
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #1b4965;
+    }
+    .section-step {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1b4965;
       background: #eef5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 9px 14px;
+      background: #f0f6fa;
+      border: 1px solid #d2e3ee;
       border-left: 4px solid #1b4965;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 13px;
       color: #1b4965;
       font-weight: 600;
     }
+
     .role-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
     }
     .role-card {
-      background: #fafcfd;
+      background: #ffffff;
       border: 1px solid #dce6ec;
-      border-radius: 10px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .role-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(27, 73, 101, 0.08);
+      border-color: #b8cddb;
+    }
+    .role-card-admin {
+      border-top: 4px solid #1b4965;
+    }
+    .role-card-renter {
+      border-top: 4px solid #2e7d32;
     }
     .role-badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
       width: fit-content;
     }
-    .badge-admin { background: #e3f2fd; color: #1565c0; }
-    .badge-renter { background: #e8f5e9; color: #2e7d32; }
+    .badge-admin {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+    .badge-renter {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .role-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16.5px;
+      color: #1d2d35;
+    }
+    .role-card p {
+      margin: 0;
+      line-height: 1.55;
+    }
+    .role-btn {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      border-radius: 8px;
+    }
     .btn-green {
       background: #2e7d32 !important;
       border-color: #2e7d32 !important;
@@ -74,14 +176,16 @@
     }
     .btn-green:hover {
       background: #1f5c23 !important;
+      border-color: #1f5c23 !important;
     }
+
     .footer-note {
       text-align: center;
-      margin-top: 28px;
-      padding-top: 16px;
-      font-size: 12px;
-      color: #7a8b94;
-      border-top: 1px solid #e3eaee;
+      margin-top: 30px;
+      padding-top: 18px;
+      font-size: 12.5px;
+      color: #6c7d86;
+      border-top: 1px solid #dde6eb;
     }
   </style>
 </head>
@@ -101,50 +205,64 @@
 
   <main class="container">
     <section class="hero-card">
+      <span class="hero-eyebrow">Nhóm 08 • Phân hệ RR6</span>
       <h1>Quản lý Xem hàng &amp; Giao nhận Phòng</h1>
       <p>
-        Theo dõi vòng đời hợp đồng thuê nhà từ <strong>On-going → Delivered → Completed</strong>,
-        lập biên bản bàn giao thiết bị và xác nhận ký nhận điện tử giữa nhân viên với khách thuê.
+        Theo dõi trọn vẹn vòng đời hợp đồng thuê nhà, lập biên bản bàn giao thiết bị,
+        ghi nhận chỉ số điện nước và xác nhận ký nhận điện tử giữa nhân viên với khách thuê.
       </p>
+      <div class="workflow-strip">
+        <span class="wf-step"><span class="wf-dot"></span>1. On-going (Lập biên bản)</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-step"><span class="wf-dot"></span>2. Delivered (Đã bàn giao)</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-step"><span class="wf-dot"></span>3. Completed (Hoàn tất)</span>
+      </div>
     </section>
 
     <section class="card">
-      <h2>1. Chọn tài khoản truy cập</h2>
-      <p class="muted">
-        Chọn một trong 5 tài khoản mẫu để mô phỏng đúng vai trò và quyền hạn trong hệ thống:
+      <div class="section-head">
+        <h2>Chọn tài khoản truy cập</h2>
+        <span class="section-step">Bước 1</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0 0;">
+        Chọn một trong 5 tài khoản mẫu bên dưới để mô phỏng đúng vai trò và quyền hạn (BR06) trong hệ thống:
       </p>
       <div id="user-switcher" class="user-switcher"></div>
       <div id="current-user-status" class="status-pill"></div>
     </section>
 
     <section class="card">
-      <h2>2. Truy cập nhanh theo vai trò</h2>
-      <p class="muted">
-        Chọn khu vực làm việc phù hợp với tài khoản bạn vừa chọn ở trên:
+      <div class="section-head">
+        <h2>Truy cập nhanh theo vai trò</h2>
+        <span class="section-step">Bước 2</span>
+      </div>
+      <p class="muted" style="margin:6px 0 0 0;">
+        Vào đúng khu vực làm việc tương ứng với tài khoản bạn vừa chọn ở trên:
       </p>
       <div class="role-grid">
-        <div class="role-card">
+        <div class="role-card role-card-admin">
           <div>
             <span class="role-badge badge-admin">Dành cho Admin / Staff</span>
             <h3>Quản lý Hợp đồng &amp; Bàn giao</h3>
             <p class="muted">
-              Xem danh sách, lọc theo trạng thái, lập biên bản bàn giao, quản lý thiết bị,
+              Xem danh sách hợp đồng, lọc theo trạng thái, lập biên bản bàn giao, quản lý thiết bị,
               chuyển <strong>Delivered</strong> và hoàn tất hợp đồng.
             </p>
           </div>
-          <a href="/pages/contracts_list.html" class="btn btn-primary">Mở danh sách hợp đồng</a>
+          <a href="/pages/contracts_list.html" class="btn btn-primary role-btn">Mở danh sách hợp đồng</a>
         </div>
 
-        <div class="role-card">
+        <div class="role-card role-card-renter">
           <div>
             <span class="role-badge badge-renter">Dành cho Renter</span>
             <h3>Xem &amp; Ký Biên bản Bàn giao</h3>
             <p class="muted">
-              Khách thuê xem lại chỉ số điện, nước, danh sách thiết bị bàn giao trong hợp đồng của mình
-              và bấm ký xác nhận điện tử.
+              Khách thuê mở danh sách hợp đồng của mình để xem lại chỉ số điện, nước, thiết bị bàn giao
+              và thực hiện ký xác nhận điện tử.
             </p>
           </div>
-          <a href="/pages/contract_detail.html?id=503" class="btn btn-green">Xem biên bản #503 (Lê Văn Cường)</a>
+          <a href="/pages/contracts_list.html" class="btn btn-green role-btn">Xem biên bản bàn giao</a>
         </div>
       </div>
     </section>

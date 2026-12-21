@@ -5,35 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chi tiết hợp đồng | RR6 Nhóm 08</title>
   <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .zone-box {
+      padding: 18px 20px;
+      margin-top: 16px;
+      background: #fafcfd;
+      border: 1px solid #dce6ec;
+      border-radius: 10px;
+    }
+    .zone-box:empty {
+      display: none;
+    }
+    .breadcrumb {
+      font-size: 13px;
+      margin-bottom: 14px;
+      color: #5c6b73;
+    }
+    .breadcrumb a {
+      color: #1b4965;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .actions-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">HOME RENT • PHÂN HỆ RR6</div>
+      <div>
+        <div class="brand">HOME RENT • PHÂN HỆ RR6</div>
+        <div class="subtitle">Hệ thống Xem hàng &amp; Giao nhận hợp đồng</div>
+      </div>
       <nav class="nav-links">
         <a href="/index.html">Trang chủ</a>
-        <a href="/pages/contracts_list.html">Danh sách hợp đồng (US01)</a>
+        <a href="/pages/contracts_list.html">Danh sách hợp đồng</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Thanh chọn tài khoản nhanh khi thử nghiệm trực tiếp trang chi tiết -->
+    <div class="breadcrumb">
+      <a href="/index.html">Trang chủ</a> /
+      <a href="/pages/contracts_list.html">Danh sách hợp đồng</a> /
+      <span>Chi tiết hợp đồng &amp; Bàn giao</span>
+    </div>
+
     <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0; color:#1b4965;">Tài khoản mô phỏng</h3>
+        <span id="current-user-status" class="muted" style="font-weight:600;"></span>
+      </div>
       <div id="user-switcher" class="user-switcher"></div>
-      <p id="current-user-status" class="muted"></p>
     </section>
 
-    <!-- Các vùng gắn kết (Mục V.2): mỗi thành viên chỉ làm việc trên file JS và vùng của mình -->
     <section class="card">
-      <h2>Chi tiết hợp đồng</h2>
+      <h2>Chi tiết hợp đồng &amp; Biên bản bàn giao</h2>
 
-      <!-- US02: Thùy Trang -->
+      <!-- US02: Chi tiết hợp đồng -->
       <div id="detail-info" class="zone-box"></div>
 
       <!-- US03 & US04: Chuyển trạng thái hợp đồng -->
-      <div id="deliver-area" class="zone-box"></div>
-      <div id="complete-area" class="zone-box"></div>
+      <div class="actions-row">
+        <div id="deliver-area" class="zone-box"></div>
+        <div id="complete-area" class="zone-box"></div>
+      </div>
 
       <!-- US05, US06, US07: Biên bản bàn giao & thiết bị -->
       <div id="handover-form-area" class="zone-box"></div>
